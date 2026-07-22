@@ -1,21 +1,26 @@
-/* Monika Pustková — osobní stránka */
+/* Monika Pustková — personal homepage */
 
 :root {
-  --bg: #fafafa;
+  --bg: #faf9f7;
   --card-bg: #ffffff;
-  --text: #222222;
-  --muted: #666666;
-  --accent: #4f46e5;
-  --border: #e5e5e5;
+  --text: #21201d;
+  --muted: #6b6862;
+  --accent: #c96a1f;
+  --accent-contrast: #ffffff;
+  --border: #e8e4dd;
+  --shadow: 0 1px 2px rgba(30, 25, 15, 0.04), 0 4px 16px rgba(30, 25, 15, 0.05);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121212;
-    --card-bg: #1c1c1c;
-    --text: #f2f2f2;
-    --muted: #a0a0a0;
-    --border: #2e2e2e;
+    --bg: #171614;
+    --card-bg: #201f1c;
+    --text: #f1efea;
+    --muted: #a8a39a;
+    --accent: #e8924a;
+    --accent-contrast: #1a1208;
+    --border: #34322d;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 20px rgba(0, 0, 0, 0.3);
   }
 }
 
@@ -26,7 +31,7 @@
 html {
   color: var(--text);
   font-size: 1em;
-  line-height: 1.5;
+  line-height: 1.55;
   scroll-behavior: smooth;
 }
 
@@ -34,6 +39,11 @@ body {
   margin: 0;
   background: var(--bg);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
 }
 
 /* Header / nav */
@@ -48,21 +58,23 @@ body {
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  background: var(--card-bg);
+  background: color-mix(in srgb, var(--card-bg) 88%, transparent);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
 
 .brand {
   color: var(--text);
   text-decoration: none;
-  font-weight: 600;
-  font-size: 1.1rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
 }
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .site-nav a {
@@ -70,6 +82,7 @@ body {
   text-decoration: none;
   font-weight: 500;
   font-size: 0.95rem;
+  transition: color 0.15s ease;
 }
 
 .site-nav a:hover,
@@ -85,7 +98,7 @@ body {
   align-items: center;
   text-align: center;
   gap: 0.75rem;
-  padding: 4rem 1.5rem 3rem;
+  padding: 5rem 1.5rem 3.5rem;
   max-width: 40rem;
   margin: 0 auto;
 }
@@ -93,21 +106,25 @@ body {
 .avatar {
   border-radius: 50%;
   object-fit: cover;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  padding: 0.5rem;
 }
 
 h1 {
   margin: 0;
-  font-size: 2rem;
+  font-size: 2.25rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .role {
   margin: 0;
   color: var(--accent);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -115,26 +132,32 @@ h1 {
   margin: 0 0 0.5rem;
   color: var(--muted);
   font-size: 1.1rem;
+  max-width: 32rem;
 }
 
 /* Sections */
 
 .section {
-  max-width: 48rem;
+  max-width: 44rem;
   margin: 0 auto;
-  padding: 3rem 1.5rem;
+  padding: 3.5rem 1.5rem;
   border-top: 1px solid var(--border);
 }
 
 .section h2 {
-  margin: 0 0 1.25rem;
-  font-size: 1.5rem;
-  font-weight: 600;
+  margin: 0 0 1.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .section p {
   margin: 0 0 1rem;
   color: var(--text);
+}
+
+.section p:last-child {
+  margin-bottom: 0;
 }
 
 /* News list */
@@ -145,35 +168,59 @@ h1 {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
 .news-list li {
   display: grid;
-  grid-template-columns: 6rem 1fr;
+  grid-template-columns: 5.5rem 1fr;
   gap: 1rem;
-  align-items: baseline;
 }
 
 .news-list time {
   color: var(--muted);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   white-space: nowrap;
+  padding-top: 0.15rem;
 }
 
 .news-list p {
   margin: 0;
 }
 
+@media (max-width: 32rem) {
+  .news-list li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
 /* Interest list */
 
 .interest-list {
   margin: 0;
-  padding-left: 1.25rem;
+  padding: 0;
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.65rem;
+}
+
+.interest-list li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.interest-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 /* Card grid (projects) */
@@ -187,21 +234,19 @@ h1 {
 .tile {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: 0.9rem;
   padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.tile-thumb {
-  height: 6rem;
-  border-radius: 0.5rem;
-  margin-bottom: 1rem;
-  background: linear-gradient(135deg, var(--accent), var(--border));
-  opacity: 0.5;
+.tile:hover {
+  transform: translateY(-2px);
 }
 
 .tile h3 {
   margin: 0 0 0.5rem;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
 }
 
@@ -213,10 +258,10 @@ h1 {
 
 .tile-link {
   display: inline-block;
-  margin-top: 0.75rem;
+  margin-top: 0.85rem;
   color: var(--accent);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.9rem;
 }
 
@@ -235,25 +280,26 @@ h1 {
 }
 
 .links a {
-  color: var(--accent);
+  color: var(--text);
   text-decoration: none;
   font-weight: 500;
-  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  padding: 0.5rem 1.1rem;
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .links a:hover,
 .links a:focus-visible {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
 }
 
 footer {
   text-align: center;
   color: var(--muted);
   font-size: 0.85rem;
-  padding: 2rem 1rem 3rem;
+  padding: 2.5rem 1rem 3rem;
 }
