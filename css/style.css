@@ -102,6 +102,15 @@ h1 {
   font-weight: 700;
 }
 
+.role {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
 .tagline {
   margin: 0 0 0.5rem;
   color: var(--muted);
@@ -128,7 +137,46 @@ h1 {
   color: var(--text);
 }
 
-/* Card grid (services / projects) */
+/* News list */
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.news-list time {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.news-list p {
+  margin: 0;
+}
+
+/* Interest list */
+
+.interest-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Card grid (projects) */
 
 .grid {
   display: grid;
@@ -141,6 +189,14 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 0.75rem;
   padding: 1.5rem;
+}
+
+.tile-thumb {
+  height: 6rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--accent), var(--border));
+  opacity: 0.5;
 }
 
 .tile h3 {
