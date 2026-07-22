@@ -11,19 +11,6 @@
   --shadow: 0 1px 2px rgba(30, 25, 15, 0.04), 0 4px 16px rgba(30, 25, 15, 0.05);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #171614;
-    --card-bg: #201f1c;
-    --text: #f1efea;
-    --muted: #a8a39a;
-    --accent: #e8924a;
-    --accent-contrast: #1a1208;
-    --border: #34322d;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 20px rgba(0, 0, 0, 0.3);
-  }
-}
-
 * {
   box-sizing: border-box;
 }
@@ -160,6 +147,10 @@ h1 {
   margin-bottom: 0;
 }
 
+.muted {
+  color: var(--muted);
+}
+
 /* News list */
 
 .news-list {
@@ -196,34 +187,7 @@ h1 {
   }
 }
 
-/* Interest list */
-
-.interest-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.interest-list li {
-  position: relative;
-  padding-left: 1.25rem;
-}
-
-.interest-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-/* Card grid (projects) */
+/* Card grid (projects / certificates) */
 
 .grid {
   display: grid;

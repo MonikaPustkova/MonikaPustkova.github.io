@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="100" fill="#f3e2d3" />
+  <text x="100" y="124" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+    font-size="72" font-weight="700" fill="#c96a1f" text-anchor="middle">MP</text>
+</svg>
