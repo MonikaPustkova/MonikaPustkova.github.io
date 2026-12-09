@@ -6,47 +6,208 @@
   <meta name="theme-color" content="#faf9f7">
   <title>Workshopy – Monika Pustková</title>
   <style>
+    :root {
+      --pozadi: #faf9f7;
+      --karta: #ffffff;
+      --text: #2a2622;
+      --sedy: #7a736b;
+      --linka: #ebe6df;
+      --tvorive: #c8603f;   /* barva Tvořivých workshopů */
+      --flow: #7b5ea7;      /* barva Flow art */
+      --sport: #3f8a6b;     /* barva Sportovních */
+      --vanoce: #b0243f;    /* barva Vánočních */
+      --deti: #f6c945;      /* odznáček pro děti */
+      --seniori: #cfe3f5;   /* odznáček pro seniory */
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #faf9f7;
-      color: #222;
+      background: var(--pozadi);
+      color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      line-height: 1.5;
     }
     main {
-      max-width: 680px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 48px 20px;
+      padding: 40px 20px 64px;
     }
     nav a {
-      color: #666;
+      color: var(--sedy);
       text-decoration: none;
       font-size: 0.95rem;
     }
-    nav a:hover { color: #222; }
+    nav a:hover { color: var(--text); }
+
     h1 {
-      font-size: 2rem;
-      margin: 32px 0 8px;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      margin: 28px 0 8px;
+      letter-spacing: -0.02em;
     }
+    .uvod {
+      font-size: 1.15rem;
+      color: var(--sedy);
+      margin: 0 0 20px;
+    }
+
+    /* Filtry */
+    .filtry {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filtr {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--linka);
+      background: var(--karta);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .filtr:hover { border-color: #d8d0c4; }
+    .filtr[data-kat="tvorive"] { --barva: var(--tvorive); }
+    .filtr[data-kat="flow"]    { --barva: var(--flow); }
+    .filtr[data-kat="sport"]   { --barva: var(--sport); }
+    .filtr[data-kat="vanoce"]  { --barva: var(--vanoce); }
+    .filtr[data-kat="vse"]     { --barva: var(--text); }
+    .filtr[data-kat]:not([data-kat="vse"])::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--barva);
+    }
+    .filtr[data-kat][aria-pressed="true"] {
+      background: var(--barva);
+      border-color: var(--barva);
+      color: #fff;
+      font-weight: 600;
+    }
+    .filtr[data-kat][aria-pressed="true"]::before { background: #fff; }
+    .zalomeni { flex-basis: 100%; height: 0; }
+    .filtr.deti-filtr[aria-pressed="true"] {
+      background: var(--deti);
+      border-color: var(--deti);
+      font-weight: 600;
+    }
+    .filtr.seniori-filtr[aria-pressed="true"] {
+      background: var(--seniori);
+      border-color: var(--seniori);
+      color: #1d4566;
+      font-weight: 600;
+    }
+
+    /* Filtrování podle kategorie */
+    body[data-kategorie="tvorive"] section:not(.tvorive),
+    body[data-kategorie="flow"]    section:not(.flow),
+    body[data-kategorie="sport"]   section:not(.sport),
+    body[data-kategorie="vanoce"]  section:not(.vanoce) { display: none; }
+    .nic {
+      display: none;
+      margin-top: 40px;
+      color: var(--sedy);
+    }
+
+    /* Kategorie */
+    section { margin-top: 44px; }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      margin: 0 0 14px;
+    }
+    h2::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--barva);
+    }
+    .tvorive { --barva: var(--tvorive); }
+    .flow    { --barva: var(--flow); }
+    .sport   { --barva: var(--sport); }
+    .vanoce  { --barva: var(--vanoce); }
+
+    /* Karty workshopů */
     ul.workshopy {
       list-style: none;
       padding: 0;
-      margin: 24px 0;
-    }
-    ul.workshopy li {
-      border-bottom: 1px solid #e5e2dc;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
     }
     ul.workshopy a {
-      display: block;
-      padding: 14px 4px;
-      color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      height: 100%;
+      padding: 16px 18px;
+      background: var(--karta);
+      border: 1px solid var(--linka);
+      border-left: 4px solid var(--barva);
+      border-radius: 10px;
+      color: var(--text);
       text-decoration: none;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      transition: transform .15s, box-shadow .15s;
     }
-    ul.workshopy a:hover { color: #000; background: #f1efea; }
+    /* Workshopy, které už mají svou stránku */
+    ul.workshopy a:not([href="#"]):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.07);
+    }
+    ul.workshopy a:not([href="#"])::after {
+      content: "Více →";
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--barva);
+    }
+    /* Workshopy zatím bez stránky – neklikatelné */
+    ul.workshopy a[href="#"] { cursor: default; pointer-events: none; }
+
+    /* Odznáčky – vytvoří se samy podle <li class="deti"> / <li class="seniori"> */
+    .odznaky {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .odznak {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .odznak.deti    { background: var(--deti);    color: #4a3b00; }
+    .odznak.seniori { background: var(--seniori); color: #1d4566; }
+
+    /* Režimy "jen pro děti" / "jen pro seniory" */
+    body.jen-deti li:not(.deti),
+    body.jen-seniori li:not(.seniori) { display: none; }
+    body.jen-deti section:not(:has(li.deti)),
+    body.jen-seniori section:not(:has(li.seniori)),
+    body.jen-deti.jen-seniori section:not(:has(li.deti.seniori)) { display: none; }
+
+    .kontakt {
+      margin-top: 52px;
+      padding: 22px 24px;
+      background: var(--karta);
+      border: 1px solid var(--linka);
+      border-radius: 12px;
+    }
+    .kontakt p { margin: 0; }
+    .kontakt a { color: var(--tvorive); }
     footer {
-      margin-top: 48px;
-      color: #888;
+      margin-top: 40px;
+      color: #9a938a;
       font-size: 0.85rem;
     }
   </style>
@@ -58,21 +219,125 @@
     </nav>
 
     <h1>Workshopy</h1>
-    <p>Na vaši akci mohu nabídnout následující workshopy:</p>
+    <p class="uvod">Na vaši akci mohu nabídnout následující workshopy:</p>
+
+    <div class="filtry">
+      <button class="filtr" type="button" data-kat="vse" aria-pressed="true">Vše</button>
+      <button class="filtr" type="button" data-kat="vanoce" aria-pressed="false">Vánoční</button>
+      <button class="filtr" type="button" data-kat="tvorive" aria-pressed="false">Tvořivé</button>
+      <button class="filtr" type="button" data-kat="flow" aria-pressed="false">Flow art</button>
+      <button class="filtr" type="button" data-kat="sport" aria-pressed="false">Sportovní</button>
+      <span class="zalomeni"></span>
+      <button class="filtr deti-filtr" type="button" aria-pressed="false">★ Vhodné pro děti</button>
+      <button class="filtr seniori-filtr" type="button" aria-pressed="false">♥ Vhodné pro seniory</button>
+    </div>
+    <p class="nic">Pro tento výběr zatím nemám žádné workshopy.</p>
 
     <!--
-      stránka s ws x na workshops/workshop-x/index.html a odkaz "workshop-x/" začne fungovat.
-      Zatím odkaz nikam nevede (href="#").
+      JAK UPRAVOVAT:
+      • Workshop vhodný i pro děti:     <li class="deti"><a href="#">Název</a></li>
+      • Workshop vhodný i pro seniory:  <li class="seniori"><a href="#">Název</a></li>
+      • Vhodný pro děti i seniory:      <li class="deti seniori"><a href="#">Název</a></li>
+      • Obyčejný workshop:              <li><a href="#">Název</a></li>
+      • Až bude mít workshop stránku, přepiš href="#" na href="nazev-slozky/".
+        Karta pak začne jít prokliknout a objeví se na ní "Více →".
     -->
-    <ul class="workshopy">
-      <li><a href="#">Workshop X</a></li>
-      <li><a href="#">Workshop Y</a></li>
-      <li><a href="#">Workshop Z</a></li>
-    </ul>
 
-    <p>Máte zájem? Napište mi na <a href="mailto:vas@email.cz">vas@email.cz</a>.</p>
+    <section class="vanoce">
+      <h2>Vánoční workshopy 🎄</h2>
+      <ul class="workshopy">
+        <li class="seniori"><a href="#">Zdobení perníčků</a></li>
+        <li><a href="#">Vánoční věnce</a></li>
+        <li class="deti seniori"><a href="#">Výroba přáníček</a></li>
+        <li><a href="#">Jak balit vánoční dárky</a></li>
+      </ul>
+    </section>
+
+    <section class="tvorive">
+      <h2>Tvořivé workshopy</h2>
+      <ul class="workshopy">
+        <li><a href="henna/">Henna workshop</a></li>
+        <li><a href="#">Drhání náramků</a></li>
+        <li><a href="#">Bužírkové přívěsky</a></li>
+        <li><a href="#">Keramika bez pece</a></li>
+        <li class="deti seniori"><a href="#">Batikování</a></li>
+        <li><a href="#">Náramky z korálků</a></li>
+        <li class="deti seniori"><a href="#">Modelování se solným těstem</a></li>
+        <li class="deti seniori"><a href="#">Malování na kamínky</a></li>
+      </ul>
+    </section>
+
+    <section class="flow">
+      <h2>Flow art workshopy</h2>
+      <ul class="workshopy">
+        <li><a href="#">Poi workshop</a></li>
+        <li><a href="#">Staff workshop</a></li>
+        <li><a href="#">Fans workshop</a></li>
+        <li><a href="#">Silk fans workshop</a></li>
+      </ul>
+    </section>
+
+    <section class="sport">
+      <h2>Sportovní workshopy</h2>
+      <ul class="workshopy">
+        <li class="deti"><a href="#">Gymnastika</a></li>
+        <li><a href="#">Mažoretky</a></li>
+        <li class="deti"><a href="#">In-line bruslení</a></li>
+        <li><a href="#">Lukostřelba</a></li>
+      </ul>
+    </section>
+
+    <div class="kontakt">
+      <p>Máte zájem o některý z workshopů? Napište mi na <a href="mailto:vas@email.cz">vas@email.cz</a>.</p>
+    </div>
 
     <footer>© 2026 Monika Pustková</footer>
   </main>
+
+  <script>
+    const kategorie = document.querySelectorAll('.filtr[data-kat]');
+    const nic = document.querySelector('.nic');
+
+    // Vytvoří odznáčky podle tříd "deti" a "seniori"
+    document.querySelectorAll('ul.workshopy li').forEach(li => {
+      const odznaky = [];
+      if (li.classList.contains('deti'))    odznaky.push(['deti', '★ vhodné i pro děti']);
+      if (li.classList.contains('seniori')) odznaky.push(['seniori', '♥ vhodné i pro seniory']);
+      if (!odznaky.length) return;
+      const radek = document.createElement('span');
+      radek.className = 'odznaky';
+      odznaky.forEach(([trida, text]) => {
+        const o = document.createElement('span');
+        o.className = 'odznak ' + trida;
+        o.textContent = text;
+        radek.appendChild(o);
+      });
+      li.querySelector('a').appendChild(radek);
+    });
+
+    // Ukáže hlášku, když po filtrování nezbyde žádný workshop
+    function zkontrolujPrazdno() {
+      const viditelne = [...document.querySelectorAll('section')]
+        .some(s => getComputedStyle(s).display !== 'none');
+      nic.style.display = viditelne ? 'none' : 'block';
+    }
+
+    kategorie.forEach(btn => {
+      btn.addEventListener('click', () => {
+        kategorie.forEach(b => b.setAttribute('aria-pressed', b === btn));
+        document.body.dataset.kategorie = btn.dataset.kat;
+        zkontrolujPrazdno();
+      });
+    });
+
+    [['.deti-filtr', 'jen-deti'], ['.seniori-filtr', 'jen-seniori']].forEach(([sel, trida]) => {
+      const btn = document.querySelector(sel);
+      btn.addEventListener('click', () => {
+        const zapnuto = document.body.classList.toggle(trida);
+        btn.setAttribute('aria-pressed', zapnuto);
+        zkontrolujPrazdno();
+      });
+    });
+  </script>
 </body>
 </html>
