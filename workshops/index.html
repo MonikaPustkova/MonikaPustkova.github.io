@@ -16,8 +16,6 @@
       --flow: #7b5ea7;      /* barva Flow art */
       --sport: #3f8a6b;     /* barva Sportovních */
       --vanoce: #b0243f;    /* barva Vánočních */
-      --deti: #f6c945;      /* odznáček pro děti */
-      --seniori: #cfe3f5;   /* odznáček pro seniory */
     }
     * { box-sizing: border-box; }
     body {
@@ -50,63 +48,110 @@
       margin: 0 0 20px;
     }
 
-    /* Filtry */
-    .filtry {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    /* Roletka s filtry */
+    .roletka {
+      position: relative;
+      display: inline-block;
     }
-    .filtr {
+    .roletka summary {
+      list-style: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      border: 1px solid var(--linka);
+      gap: 10px;
+      padding: 10px 18px;
       background: var(--karta);
-      color: var(--text);
-      padding: 8px 16px;
+      border: 1px solid var(--linka);
       border-radius: 999px;
-      font: inherit;
       font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .roletka summary::-webkit-details-marker { display: none; }
+    .roletka summary:hover { border-color: #d8d0c4; }
+    .roletka summary::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin: -3px 2px 0;
+      border-right: 2px solid var(--sedy);
+      border-bottom: 2px solid var(--sedy);
+      transform: rotate(45deg);
+      transition: transform .15s, margin .15s;
+    }
+    .roletka[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+    .pocet {
+      display: none;
+      min-width: 22px;
+      padding: 0 7px;
+      background: var(--text);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .pocet.aktivni { display: inline-block; }
+
+    .panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 10;
+      width: min(340px, calc(100vw - 40px));
+      padding: 18px 20px;
+      background: var(--karta);
+      border: 1px solid var(--linka);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,.10);
+    }
+    .panel fieldset {
+      border: 0;
+      margin: 0 0 14px;
+      padding: 0;
+    }
+    .panel legend {
+      padding: 0;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--sedy);
+    }
+    .panel label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 0;
       cursor: pointer;
     }
-    .filtr:hover { border-color: #d8d0c4; }
-    .filtr[data-kat="tvorive"] { --barva: var(--tvorive); }
-    .filtr[data-kat="flow"]    { --barva: var(--flow); }
-    .filtr[data-kat="sport"]   { --barva: var(--sport); }
-    .filtr[data-kat="vanoce"]  { --barva: var(--vanoce); }
-    .filtr[data-kat="vse"]     { --barva: var(--text); }
-    .filtr[data-kat]:not([data-kat="vse"])::before {
-      content: "";
+    .panel input { accent-color: var(--text); width: 16px; height: 16px; margin: 0; }
+    .tecka {
       width: 9px;
       height: 9px;
       border-radius: 50%;
       background: var(--barva);
     }
-    .filtr[data-kat][aria-pressed="true"] {
-      background: var(--barva);
-      border-color: var(--barva);
-      color: #fff;
-      font-weight: 600;
+    .zrusit {
+      border: 0;
+      background: none;
+      padding: 0;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--sedy);
+      text-decoration: underline;
+      cursor: pointer;
     }
-    .filtr[data-kat][aria-pressed="true"]::before { background: #fff; }
-    .zalomeni { flex-basis: 100%; height: 0; }
-    .filtr.deti-filtr[aria-pressed="true"] {
-      background: var(--deti);
-      border-color: var(--deti);
-      font-weight: 600;
-    }
-    .filtr.seniori-filtr[aria-pressed="true"] {
-      background: var(--seniori);
-      border-color: var(--seniori);
-      color: #1d4566;
-      font-weight: 600;
-    }
+    .zrusit:hover { color: var(--text); }
 
     /* Filtrování podle kategorie */
     body[data-kategorie="tvorive"] section:not(.tvorive),
     body[data-kategorie="flow"]    section:not(.flow),
     body[data-kategorie="sport"]   section:not(.sport),
     body[data-kategorie="vanoce"]  section:not(.vanoce) { display: none; }
+    /* Filtrování podle "Vhodné pro" – workshopy a prázdné sekce skrývá skript dole */
+    section.prazdna { display: none; }
     .nic {
       display: none;
       margin-top: 40px;
@@ -174,28 +219,6 @@
     /* Workshopy zatím bez stránky – neklikatelné */
     ul.workshopy a[href="#"] { cursor: default; pointer-events: none; }
 
-    /* Odznáčky – vytvoří se samy podle <li class="deti"> / <li class="seniori"> */
-    .odznaky {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .odznak {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-    .odznak.deti    { background: var(--deti);    color: #4a3b00; }
-    .odznak.seniori { background: var(--seniori); color: #1d4566; }
-
-    /* Režimy "jen pro děti" / "jen pro seniory" */
-    body.jen-deti li:not(.deti),
-    body.jen-seniori li:not(.seniori) { display: none; }
-    body.jen-deti section:not(:has(li.deti)),
-    body.jen-seniori section:not(:has(li.seniori)),
-    body.jen-deti.jen-seniori section:not(:has(li.deti.seniori)) { display: none; }
-
     .kontakt {
       margin-top: 52px;
       padding: 22px 24px;
@@ -221,23 +244,35 @@
     <h1>Workshopy</h1>
     <p class="uvod">Na vaši akci mohu nabídnout následující workshopy:</p>
 
-    <div class="filtry">
-      <button class="filtr" type="button" data-kat="vse" aria-pressed="true">Vše</button>
-      <button class="filtr" type="button" data-kat="vanoce" aria-pressed="false">Vánoční</button>
-      <button class="filtr" type="button" data-kat="tvorive" aria-pressed="false">Tvořivé</button>
-      <button class="filtr" type="button" data-kat="flow" aria-pressed="false">Flow art</button>
-      <button class="filtr" type="button" data-kat="sport" aria-pressed="false">Sportovní</button>
-      <span class="zalomeni"></span>
-      <button class="filtr deti-filtr" type="button" aria-pressed="false">★ Vhodné pro děti</button>
-      <button class="filtr seniori-filtr" type="button" aria-pressed="false">♥ Vhodné pro seniory</button>
-    </div>
+    <details class="roletka">
+      <summary>Filtrovat workshopy <span class="pocet"></span></summary>
+      <div class="panel">
+        <fieldset>
+          <legend>Typ workshopu</legend>
+          <label><input type="radio" name="kat" value="vse" checked> Vše</label>
+          <label class="vanoce"><input type="radio" name="kat" value="vanoce"> <span class="tecka"></span> Vánoční</label>
+          <label class="tvorive"><input type="radio" name="kat" value="tvorive"> <span class="tecka"></span> Tvořivé</label>
+          <label class="flow"><input type="radio" name="kat" value="flow"> <span class="tecka"></span> Flow art</label>
+          <label class="sport"><input type="radio" name="kat" value="sport"> <span class="tecka"></span> Sportovní</label>
+        </fieldset>
+        <fieldset>
+          <legend>Vhodné pro</legend>
+          <label><input type="checkbox" value="deti"> Děti</label>
+          <label><input type="checkbox" value="seniori"> Seniory</label>
+          <label><input type="checkbox" value="online"> Možno online</label>
+        </fieldset>
+        <button class="zrusit" type="button">Zrušit filtry</button>
+      </div>
+    </details>
     <p class="nic">Pro tento výběr zatím nemám žádné workshopy.</p>
 
     <!--
       JAK UPRAVOVAT:
+      Třídy u <li> se na kartách nezobrazují, slouží jen pro filtry v roletce.
       • Workshop vhodný i pro děti:     <li class="deti"><a href="#">Název</a></li>
       • Workshop vhodný i pro seniory:  <li class="seniori"><a href="#">Název</a></li>
-      • Vhodný pro děti i seniory:      <li class="deti seniori"><a href="#">Název</a></li>
+      • Workshop možný i online:        <li class="online"><a href="#">Název</a></li>
+      • Víc najednou:                   <li class="deti seniori online"><a href="#">Název</a></li>
       • Obyčejný workshop:              <li><a href="#">Název</a></li>
       • Až bude mít workshop stránku, přepiš href="#" na href="nazev-slozky/".
         Karta pak začne jít prokliknout a objeví se na ní "Více →".
@@ -295,48 +330,51 @@
   </main>
 
   <script>
-    const kategorie = document.querySelectorAll('.filtr[data-kat]');
+    const roletka = document.querySelector('.roletka');
+    const pocet = document.querySelector('.pocet');
     const nic = document.querySelector('.nic');
+    const radia = roletka.querySelectorAll('input[name="kat"]');
+    const zaskrtavatka = roletka.querySelectorAll('input[type="checkbox"]');
 
-    // Vytvoří odznáčky podle tříd "deti" a "seniori"
-    document.querySelectorAll('ul.workshopy li').forEach(li => {
-      const odznaky = [];
-      if (li.classList.contains('deti'))    odznaky.push(['deti', '★ děti']);
-      if (li.classList.contains('seniori')) odznaky.push(['seniori', '♥ senioři']);
-      if (!odznaky.length) return;
-      const radek = document.createElement('span');
-      radek.className = 'odznaky';
-      odznaky.forEach(([trida, text]) => {
-        const o = document.createElement('span');
-        o.className = 'odznak ' + trida;
-        o.textContent = text;
-        radek.appendChild(o);
+    function filtruj() {
+      // Typ workshopu
+      const kat = roletka.querySelector('input[name="kat"]:checked').value;
+      document.body.dataset.kategorie = kat;
+
+      // Vhodné pro – workshop musí mít všechny zaškrtnuté třídy
+      const zapnute = [...zaskrtavatka].filter(c => c.checked).map(c => c.value);
+      document.querySelectorAll('ul.workshopy li').forEach(li => {
+        li.hidden = !zapnute.every(t => li.classList.contains(t));
       });
-      li.querySelector('a').appendChild(radek);
-    });
+      document.querySelectorAll('section').forEach(s => {
+        s.classList.toggle('prazdna', !s.querySelector('li:not([hidden])'));
+      });
 
-    // Ukáže hlášku, když po filtrování nezbyde žádný workshop
-    function zkontrolujPrazdno() {
+      // Počet zapnutých filtrů na tlačítku roletky
+      const n = zapnute.length + (kat === 'vse' ? 0 : 1);
+      pocet.textContent = n;
+      pocet.classList.toggle('aktivni', n > 0);
+
+      // Hláška, když nic nezbyde
       const viditelne = [...document.querySelectorAll('section')]
         .some(s => getComputedStyle(s).display !== 'none');
       nic.style.display = viditelne ? 'none' : 'block';
     }
 
-    kategorie.forEach(btn => {
-      btn.addEventListener('click', () => {
-        kategorie.forEach(b => b.setAttribute('aria-pressed', b === btn));
-        document.body.dataset.kategorie = btn.dataset.kat;
-        zkontrolujPrazdno();
-      });
+    roletka.addEventListener('change', filtruj);
+
+    roletka.querySelector('.zrusit').addEventListener('click', () => {
+      radia[0].checked = true;
+      zaskrtavatka.forEach(c => c.checked = false);
+      filtruj();
     });
 
-    [['.deti-filtr', 'jen-deti'], ['.seniori-filtr', 'jen-seniori']].forEach(([sel, trida]) => {
-      const btn = document.querySelector(sel);
-      btn.addEventListener('click', () => {
-        const zapnuto = document.body.classList.toggle(trida);
-        btn.setAttribute('aria-pressed', zapnuto);
-        zkontrolujPrazdno();
-      });
+    // Zavře roletku po kliknutí mimo ni nebo klávesou Esc
+    document.addEventListener('click', e => {
+      if (!roletka.contains(e.target)) roletka.open = false;
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') roletka.open = false;
     });
   </script>
 </body>
