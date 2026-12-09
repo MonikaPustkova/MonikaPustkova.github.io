@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henna workshop pro firmy a týmy</title>
+<meta name="description" content="Henna workshop pro firmy a týmy: od míchání pasty a rolování kornoutků přes základní tahy až po vlastní motiv na ruce. Vhodné pro úplné začátečníky, obsah přizpůsobím vašemu týmu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d2327;
+    --muted: #57616a;
+    --accent: #2f5d50;
+    --accent-dark: #1f4238;
+    --accent-soft: #e8f0ec;
+    --line: #e3e7ea;
+    --bg: #fafbfb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--bg); }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: Manrope, Inter, sans-serif; color: var(--ink); line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(36px, 5.5vw, 56px); font-weight: 800; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 12px; }
+  h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+  p { margin: 0 0 14px; }
+  .section-lead { color: var(--muted); max-width: 640px; margin-bottom: 28px; }
+
+  .top { background: #fff; border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .top a { text-decoration: none; font-weight: 600; font-size: 15px; }
+
+  .hero { background: #fff; padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
+  .tag { display: inline-block; background: var(--accent-soft); color: var(--accent-dark); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 680px; margin-top: 18px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .btn { display: inline-block; padding: 14px 24px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  .btn:hover { background: var(--accent-dark); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .btn-ghost:hover { background: var(--accent-soft); color: var(--accent-dark); }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: 40px; }
+  .fact { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
+  .fact b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .fact span { font-weight: 600; }
+
+  section { padding: 64px 0 0; }
+
+  /* co se naučíte */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .skill { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .skill .num { font-family: Manrope, sans-serif; font-weight: 800; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+  .skill p { color: var(--muted); margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { font-size: 14px; background: var(--accent-soft); color: var(--accent-dark); padding: 4px 10px; border-radius: 999px; }
+
+  /* přizpůsobení */
+  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .option { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .option p { color: var(--muted); margin: 0; }
+
+  /* průběh */
+  .flow { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 10px; }
+  .flow li { counter-increment: s; display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .flow li::before { content: counter(s); flex: 0 0 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .flow p { margin: 0; color: var(--muted); }
+  .flow h3 { margin-bottom: 2px; }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .box ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .box li { margin-bottom: 6px; }
+  .box.warn { background: #fff8ec; border-color: #f1dfbf; }
+  .box.warn p { color: #5b4a2c; }
+
+  .cta { margin: 64px 0; background: var(--accent); color: #fff; border-radius: 20px; padding: 48px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .cta h2 { color: #fff; }
+  .cta p { color: #d9e7e1; margin: 0; max-width: 560px; }
+  .cta .btn { background: #fff; color: var(--accent-dark); }
+  .cta .btn:hover { background: var(--accent-soft); }
+
+  footer { border-top: 1px solid var(--line); background: #fff; padding: 24px 0 36px; font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 560px) {
+    .hero { padding: 44px 0 40px; }
+    .cta { padding: 32px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <!-- Uprav odkaz podle toho, kde máš seznam workshopů -->
+    <a href="./">← Všechny workshopy</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag">Workshop pro firmy a týmy</span>
+      <h1>Henna workshop</h1>
+      <p class="lead">Klidná a kreativní aktivita pro váš tým. Naučíte se pracovat s hennou od úplných základů, tedy od přípravy pasty až po vlastní motiv na ruce. Obsah i délku přizpůsobím tomu, kolik máte času a co vás láká nejvíc.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#poptavka">Poptat workshop</a>
+        <a class="btn btn-ghost" href="#co-se-naucite">Co se naučíte</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Délka</b><span>cca 60 minut, delší na domluvu</span></div>
+        <div class="fact"><b>Úroveň</b><span>pro úplné začátečníky</span></div>
+        <div class="fact"><b>Počet účastníků</b><span>[DOPLŇ]</span></div>
+        <div class="fact"><b>Materiál</b><span>vše zajistím</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <section id="co-se-naucite">
+      <h2>Co se na workshopu dá naučit</h2>
+      <p class="section-lead">Z těchto témat poskládám program pro váš tým. Na hodinový workshop se vejde ochutnávka všeho, na delším se můžeme věnovat vybraným částem víc do hloubky.</p>
+      <div class="skills">
+        <div class="skill">
+          <div class="num">01</div>
+          <h3>Co je henna a odkud pochází</h3>
+          <p>Krátký úvod do tradice malování hennou v Indii, na Blízkém východě a v severní Africe. Proč se maluje na svatby a svátky a jak poznat přírodní hennu od „černé henny“.</p>
+        </div>
+        <div class="skill">
+          <div class="num">02</div>
+          <h3>Příprava henna pasty</h3>
+          <p>Z jakých surovin se pasta míchá, jakou má mít konzistenci a proč musí před malováním odležet.</p>
+        </div>
+        <div class="skill">
+          <div class="num">03</div>
+          <h3>Rolování a plnění kornoutků</h3>
+          <p>Každý si z fólie sroluje vlastní kornoutek s ostrou špičkou, naplní ho a naučí se, jak ho správně držet.</p>
+        </div>
+        <div class="skill">
+          <div class="num">04</div>
+          <h3>Základní tahy</h3>
+          <p>Na cvičném listu si vyzkoušíte tvary, ze kterých se skládá každý henna vzor. Naučíte se, jak tloušťku čáry ovlivňuje tlak a rychlost.</p>        </div>
+        <div class="skill">
+          <div class="num">05</div>
+          <h3>Skládání motivu</h3>
+          <p>Jak z jednoduchých tahů postavit kytičku krok za krokem. Kreslí se od středu ven a prvky se rozmisťují naproti sobě, aby byl motiv symetrický.</p>
+        </div>
+        <div class="skill">
+          <div class="num">06</div>
+          <h3>Malování na ruku</h3>
+          <p>Vlastní ozdoba na ruce, sobě nebo kolegovi. Obcházím a pomáhám s detaily. Výsledek vydrží zhruba 1–3 týdny.</p>
+        </div>
+        <div class="skill">
+          <div class="num">07</div>
+          <h3>Péče o hotovou hennu</h3>
+          <p>Jak nechat pastu zaschnout, jak ji sundat a co dělat, aby barva ztmavla a vydržela co nejdéle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Jak workshop přizpůsobit</h2>
+      <p class="section-lead">Každý tým je jiný. Řekněte mi, co od workshopu čekáte, a program podle toho upravím.</p>
+      <div class="options">
+        <div class="option"><h3>Délka</h3><p>Základní workshop trvá zhruba hodinu. Pokud máte víc času, můžeme jít víc do hloubky třeba v míchání pasty nebo skládání motivů.</p></div>
+        <div class="option"><h3>Zaměření</h3><p>Víc teorie a tradice, nebo hlavně praxe a malování? Můžete si vybrat témata, která vás zajímají nejvíc.</p></div>
+        <div class="option"><h3>Velikost skupiny</h3><p>Větší tým můžu rozdělit do několika skupinek po sobě, aby se každému dostalo dost pozornosti.</p></div>
+        <div class="option"><h3>Místo</h3><p>Přijedu k vám do firmy, na teambuilding nebo na firemní akci, dovnitř i ven. Žádný speciální prostor není potřeba.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Jak vypadá základní hodinový workshop</h2>
+      <p class="section-lead">Ukázkový program. Přesný obsah domluvíme spolu.</p>
+      <ol class="flow">
+        <li><div><h3>Úvod <span style="font-weight:500;color:var(--muted)">· 5 min</span></h3><p>Co je henna, odkud pochází a jak s ní bezpečně pracovat.</p></div></li>
+        <li><div><h3>Míchání pasty <span style="font-weight:500;color:var(--muted)">· 10 min</span></h3><p>Ukázka přípravy od prášku po hotovou pastu.</p></div></li>
+        <li><div><h3>Rolování kornoutků <span style="font-weight:500;color:var(--muted)">· 10 min</span></h3><p>Každý si sroluje a naplní vlastní kornoutek.</p></div></li>
+        <li><div><h3>Trénink na papíře <span style="font-weight:500;color:var(--muted)">· 10 min</span></h3><p>Základní tahy a kytička krok za krokem na cvičném listu.</p></div></li>
+        <li><div><h3>Malování na ruku <span style="font-weight:500;color:var(--muted)">· 20 min</span></h3><p>Vlastní ozdoba sobě nebo kolegovi.</p></div></li>
+        <li><div><h3>Péče a společná fotka <span style="font-weight:500;color:var(--muted)">· 5 min</span></h3><p>Jak hennu ošetřit a závěrečné foto rukou.</p></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="two">
+        <div class="box">
+          <h3>Co zajistím</h3>
+          <ul>
+            <li>přírodní hennu bez „černé henny“ a chemických přísad</li>
+            <li>připravenou pastu a vše na kornoutky</li>
+            <li>cvičné listy pro každého účastníka</li>
+            <li>ubrousky a pomůcky na opravy</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Co potřebujete zajistit vy</h3>
+          <ul>
+            <li>místo na sezení: židle, lavičky, nebo jen suchá a neblátivá zem, kde se dá pohodlně sednout</li>
+            <li>počet účastníků předem, abych připravila dost materiálu</li>
+          </ul>
+          <p style="margin:12px 0 0;color:var(--muted)">Nic dalšího není potřeba. Workshop zvládneme v zasedačce, na terase i venku v trávě.</p>
+        </div>
+        <div class="box warn">
+          <h3>Citlivá pokožka nebo alergie</h3>
+          <p>Malování na kůži není vhodné pro lidi s kožními problémy nebo sklonem k alergickým reakcím. Workshopu se ale můžou zúčastnit i tak: vynechají malování na vlastní ruku a místo toho trénují na papíře nebo namalují kolegu.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta" id="poptavka">
+      <div>
+        <h2>Chcete henna workshop pro svůj tým?</h2>
+        <p>Napište mi, kolik vás bude, kdy a kde byste workshop chtěli a co vás nejvíc láká. Pošlu vám nabídku na míru.</p>
+      </div>
+      <a class="btn" href="mailto:[DOPLŇ@EMAIL.cz]?subject=Henna%20workshop%20pro%20n%C3%A1%C5%A1%20t%C3%BDm">Napsat poptávku</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./">← Zpět na všechny workshopy</a>
+  </div>
+</footer>
+
+</body>
+</html>
