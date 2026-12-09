@@ -301,8 +301,8 @@
     // Vytvoří odznáčky podle tříd "deti" a "seniori"
     document.querySelectorAll('ul.workshopy li').forEach(li => {
       const odznaky = [];
-      if (li.classList.contains('deti'))    odznaky.push(['deti', '★ vhodné i pro děti']);
-      if (li.classList.contains('seniori')) odznaky.push(['seniori', '♥ vhodné i pro seniory']);
+      if (li.classList.contains('deti'))    odznaky.push(['deti', '★ děti']);
+      if (li.classList.contains('seniori')) odznaky.push(['seniori', '♥ senioři']);
       if (!odznaky.length) return;
       const radek = document.createElement('span');
       radek.className = 'odznaky';
